@@ -21,7 +21,10 @@ function fingerprint(file, body) {
     html = html.replace(/<script>[^<]*<\/script>/g, script =>
       script.startsWith('<script>(function(){function c(){var b=a.contentDocument') &&
       script.includes('window.__CF$cv$params=') &&
-      script.includes("a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js'") &&
+      (script.includes("a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js'") ||
+        // The December 2026 bootstrap resolves the same path against the parent origin.
+        (/var u='\/cdn-cgi\/challenge-platform\/scripts\/jsd\/main\.js\?ray=[a-f0-9]+'/.test(script) &&
+          script.includes('a.src=o?new URL(u,o).href:u;'))) &&
       script.endsWith('}})();</script>') ? '' : script);
     body = Buffer.from(html);
   }
