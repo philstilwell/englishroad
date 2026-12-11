@@ -1,20 +1,63 @@
-/* Home uses the English Family v1 foundation in family.css. */
-.hub-intro { padding: 56px 0 48px; }
-.hub-intro h1 { max-width: 23ch; }
-.hub-intro > p:not(.eyebrow) { max-width: 58ch; font-size: 18px; color: var(--muted); margin-top: 24px; }
-.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-.tool-card { display: flex; align-items: flex-start; flex-direction: column; border-top: 2px solid var(--primary); padding-top: 20px; min-width: 0; }
-.tool-kicker { margin: 0 0 20px; color: var(--primary); font-size: 14px; font-weight: 600; }
+/* English Road's evergreen counterpart to English Ladder's editorial homepage. */
+.hub-intro { padding: 28px 0 32px; }
+.hub-intro h1 { font-size: clamp(2rem, 3.2vw, 2.6rem); line-height: 1.15; }
+.hub-intro > p:not(.eyebrow) { max-width: 80ch; font-size: 17px; color: var(--muted); margin-top: 16px; }
+.hub-intro .eyebrow { margin-bottom: 12px; }
+.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.tool-card { display: flex; align-items: flex-start; flex-direction: column; min-width: 0; padding: clamp(24px, 3.2vw, 40px); border: 1px solid var(--line); border-top: 4px solid var(--primary); border-radius: 12px; background: var(--selected); }
+.tool-card h2 { max-width: 20ch; font-size: clamp(1.75rem, 2.8vw, 2.25rem); }
+.tool-kicker { margin: 0 0 20px; color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .tool-card p:not(.tool-kicker) { color: var(--muted); max-width: 48ch; }
-.tool-card ul { padding-left: 20px; margin: 20px 0 24px; }
-.tool-card li { padding-left: 4px; margin-bottom: 6px; }
+.tool-card ul { padding-left: 20px; margin: 20px 0 28px; }
+.tool-card li { padding-left: 4px; margin-bottom: 8px; font-size: 15px; }
 .tool-card li::marker { color: var(--primary); }
 .tool-card .primary-link { margin-top: auto; }
-.bank-caption { margin-top: 24px; color: var(--muted); font-size: 14px; }
-.sister-feature { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 48px; padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.sister-feature h2 { font-size: 24px; }
+.tool-card--featured { border-color: var(--forest); border-top-color: var(--gold); background: var(--forest); color: var(--on-forest); }
+.tool-card--featured h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.1rem, 3.5vw, 2.85rem); line-height: 1.1; letter-spacing: -.025em; }
+.tool-card--featured .tool-kicker, .tool-card--featured li::marker { color: var(--gold); }
+.tool-card--featured p:not(.tool-kicker) { color: var(--forest-secondary); }
+.tool-card--featured .primary-link { color: var(--forest); background: var(--gold); border-color: var(--gold); }
+.tool-card--featured .primary-link:hover { background: var(--on-forest); border-color: var(--on-forest); }
+.tool-card--featured :focus-visible { outline-color: var(--gold); }
+.bank-caption { margin-top: 20px; color: var(--muted); font-size: 13px; }
+.hub-shell > .learning-section { margin-top: 40px; padding-top: 28px; }
+.hub-shell > .learning-section > h2 { font-size: clamp(1.5rem, 2.2vw, 1.8rem); }
+.featured-topics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin-top: 24px; }
+.featured-topics li { border-top: 1px solid var(--line); }
+.featured-topics a { width: 100%; min-height: 72px; padding-block: 16px; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.featured-topics a::after { content: "→"; flex: 0 0 auto; }
+.featured-topics a:hover { text-decoration: underline; }
+.study-guide .learning-columns { gap: 24px; }
+.study-guide .learning-columns > div { padding: 28px; background: var(--sand); border: 1px solid #dfd5c5; border-radius: 12px; }
+.study-guide h3 { font-size: 21px; }
+.common-questions details { padding-block: 4px; }
+.common-questions summary { color: var(--ink); }
+.common-questions summary:hover { color: var(--primary); }
+.sister-feature { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 40px; padding: 32px; border: 1px solid var(--line); border-top: 4px solid var(--primary); border-radius: 12px; background: var(--selected); }
+.sister-feature h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 2.5vw, 2.2rem); font-weight: 400; letter-spacing: -.025em; }
 .sister-feature p:not(.eyebrow) { color: var(--muted); }
-.sister-feature > a { min-height: 44px; display: inline-flex; align-items: center; flex-shrink: 0; gap: 8px; font-weight: 600; }
+.sister-feature > a { min-height: 44px; display: inline-flex; align-items: center; flex-shrink: 0; gap: 8px; font-weight: 700; }
 .hub-shell .privacy-note { border: 0; padding-top: 0; margin-top: 32px; }
-@media (max-width: 800px) { .sister-feature { align-items: flex-start; flex-direction: column; gap: 16px; } }
-@media (max-width: 640px) { .hub-intro { padding: 32px 0; } .hub-intro h1 { font-size: 36px; } .tool-grid { grid-template-columns: 1fr; gap: 32px; } }
+.not-found { max-width: 800px; padding-top: 64px; }
+.not-found h1 { margin-bottom: 20px; }
+.not-found .actions { margin-top: 28px; }
+@media (max-width: 900px) { .featured-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  .sister-feature { align-items: flex-start; flex-direction: column; gap: 16px; padding: 24px; }
+  .tool-grid { gap: 20px; }
+}
+@media (max-width: 640px) {
+  .hub-intro { padding: 24px 0; }
+  .hub-intro > p:not(.eyebrow) { font-size: 16px; }
+  .tool-grid { grid-template-columns: 1fr; }
+  .tool-card .primary-link { width: 100%; }
+  .tool-kicker { margin-bottom: 16px; }
+  .study-guide .learning-columns { grid-template-columns: 1fr; }
+  .study-guide .learning-columns > div { padding: 24px; }
+}
+@media (max-width: 380px) { .featured-topics { grid-template-columns: 1fr; } }
+@media print {
+  .tool-card, .sister-feature, .study-guide .learning-columns > div { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .tool-card--featured p:not(.tool-kicker), .tool-card--featured .tool-kicker { color: var(--ink); }
+  .tool-card .primary-link { background: #fff; color: var(--ink); border-color: var(--line); }
+}

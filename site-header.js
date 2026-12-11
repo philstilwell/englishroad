@@ -18,7 +18,7 @@
     document.addEventListener('click',event=>{if(!header.contains(event.target)) close();});
     header.addEventListener('focusout', event=>{if(event.relatedTarget && !header.contains(event.relatedTarget)) close();});
     nav.addEventListener('click',event=>{if(event.target.closest('a')) close();});
-    window.addEventListener('resize',()=>{if(window.innerWidth>640) close();});
+    window.addEventListener('resize',()=>{if(window.innerWidth>820) close();});
     header.classList.add('menu-ready');
   }
   // Navigation can wrap on phones or when learners enlarge the text.

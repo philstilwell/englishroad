@@ -1,6 +1,6 @@
-# English Family design foundation, version 1
+# English Family design foundation, version 2
 
-English Road follows the English Ladder editorial style, using the September 6, 2026 family design guide and the live English Ladder `editorial.css` as references. English Road keeps its green identity and its distinct assessment and practice flows.
+English Road follows the English Ladder editorial style, using the family design guide and the live English Ladder homepage and grammar page inspected on December 11, 2026. The current reference is its compact navy masthead, cream canvas, gold accents, rounded feature panels, and a mix of bold sans-serif and serif display headings. English Road uses an evergreen counterpart and keeps its distinct assessment and practice flows.
 
 `family.css` is the common foundation for Home, Level Check, Practice, and their reports. Load it before the relevant page stylesheet (`hub.css`, `styles.css`, or `practice.css`). It contains the neutral palette, system font stack, header, spacing, controls, answer states, focus treatment, and basic print rules. Page styles contain only the layout and components particular to each tool.
 
@@ -8,15 +8,22 @@ English Road follows the English Ladder editorial style, using the September 6, 
 | --- | --- |
 | Canvas / surface | `#FAF9F6` / `#FFFFFF` |
 | Text / secondary text | `#20242B` / `#555E6B` |
-| Divider / control edge | `#D8DCE2` / `#6B7280` |
+| Divider / control edge | `#D4DCD5` / `#6C7A70` |
 | Typeface | Avenir Next, Segoe UI, Arial, sans-serif |
+| Feature display type | Georgia, Times New Roman, serif |
+| Masthead / feature panel | `#203B31` with `#F9F7EF` text |
+| Warm accent / supporting panel | `#F3CF95` / `#F4ECDF` |
 | Outer width / question width | 1200 px / up to 760 px |
 | Side padding | 32 px desktop / 20 px mobile |
 | Spacing scale | 4, 8, 12, 16, 24, 32, 48, 64 px |
 | Primary button / answer option | At least 46 px / 52 px high |
-| Focus | 3 px primary-color outline, 4 px separation |
+| Focus | 3 px primary-color outline, 4 px separation; gold on dark panels |
 
-English Road defaults to `#52651F` for primary actions, `#35430F` on hover, and `#EEF2E2` for unchecked selections. The optional `[data-family-theme="ladder"]` setting documents the blue counterparts (`#234DEB`, `#193CC2`, `#EDF1FF`). This repository does not deploy English Ladder or change its stylesheet. Coordinate future shared changes deliberately across the two repositories rather than assuming they share a deployed file.
+English Road uses `#315B45` for primary actions, `#203D2E` on hover, and `#EAF0E7` for unchecked selections and supporting panels. The optional `[data-family-theme="ladder"]` setting documents the blue counterparts (`#234DEB`, `#193CC2`, `#EDF1FF`, with `#193346` for the masthead). This repository does not deploy English Ladder or change its stylesheet. Coordinate future shared changes deliberately across the two repositories rather than assuming they share a deployed file.
+
+The full-width sticky header aligns its content with the 1200-pixel page shell. It is 57 CSS pixels high on desktop and 53 pixels on small screens at the default text size. Navigation switches to the compact Menu button at 820 pixels. Keep that breakpoint in sync in `family.css` and `site-header.js`; enlarged text can increase the measured header height. Keyboard focus and question scrolling use the actual header height.
+
+On the homepage, the assessment card uses a dark green panel, a gold top edge and button, and a serif heading. Practice uses a light sage panel. Topic links form an editorial grid, and study guidance uses warm cream panels. Quiz questions stay on white cards with clear answer states; reports use pale green supporting cards. Headings and navigation share English Ladder's slightly open letter spacing. The missing-page screen uses the same header and typography.
 
 The existing green ER favicon is reused as the compact brand mark. No new image, image service, or web font dependency is required. Large illustrated title banners remain as legacy assets but are no longer used in page headers.
 
@@ -39,4 +46,12 @@ Use the checks in README.md and `node scripts/check.cjs`. Browser verification c
 
 Use `output/playwright/` for local screenshots. The shared social card is a browser capture of the updated homepage, not generated artwork. The existing legacy banner files are no longer referenced by active page metadata.
 
-On phones, the header stays sticky at about 61 CSS pixels with a Menu button. Its navigation remains a native link list, with Escape and outside-click dismissal. Without JavaScript, the links remain visible.
+The mobile navigation remains a native link list, with Escape and outside-click dismissal. Without JavaScript, the links remain visible.
+
+## December 2026 verification
+
+- Compared the live [English Ladder homepage](https://englishladder.com/) and [grammar page](https://englishladder.com/grammar.html), including their current `editorial.css` and `site.css`.
+- Checked Home, Practice, Level Check, About, and the missing-page screen at 320 pixels; the homepage and completed report at 390 pixels; the homepage menu at 768 pixels; and the homepage, question view, and report at desktop width.
+- Checked Menu open/Escape dismissal, focused topic selection, answer feedback, Next-question focus below the sticky header, and a complete 25-question assessment with its report and AI study controls. Browser console showed no warnings or errors during these checks.
+- All automated question-bank, saved-progress, loading, and SEO checks passed. The primary button contrast is 7.74:1; header text is 11.31:1; gold on evergreen is 8.18:1. Secondary text on the pale green and cream panels exceeds 5.6:1. These checks do not replace a full accessibility audit.
+- No new fonts, images, dependencies, or paid services were added. Question content, scoring, and saved-progress formats were not changed.
